@@ -1,0 +1,21 @@
+.MODEL SMALL
+.STACK 100H
+.DATA 
+    STAR DB '*'
+.CODE
+MAIN:
+    MOV AX, @DATA
+    MOV DS, AX
+    
+    MOV CX, 80
+    
+AGAIN:
+    MOV AH, 02H
+    MOV DL, STAR
+    INT 21H     
+    LOOP AGAIN  
+    
+    MOV AH, 4CH
+    INT 21H
+
+END MAIN

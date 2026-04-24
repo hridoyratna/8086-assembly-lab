@@ -1,0 +1,26 @@
+.MODEL SMALL
+.STACK 100H
+.DATA
+.CODE
+MAIN:
+    MOV AX, -5
+    
+    CMP AX, 0
+    JL NEGATIVE
+    JG POSITIVE 
+    
+    MOV BX, 0
+    JMP DONE
+    
+NEGATIVE:
+    MOV BX, -1
+    JMP DONE
+    
+POSITIVE:
+    MOV BX, 1 
+    
+DONE:
+    MOV AH, 4CH
+    INT 21H
+
+END MAIN
